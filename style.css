@@ -1,11 +1,15 @@
-/* 4. Очищення дефолтних стилів браузерів */
+/* ==========================================================================
+   1. Скидання дефолтних стилів (Очищення відступів)
+   ========================================================================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Основні кольори та фон всього екрану */
+/* ==========================================================================
+   2. Базові налаштування екрану та глобальні кольори
+   ========================================================================== */
 body {
     background-color: #1F2829; /* загальний фон */
     font-family: "Ubuntu", sans-serif;
@@ -14,9 +18,12 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
+    overflow-x: hidden;
 }
 
-/* 5. Контейнер сторінки за зразком */
+/* ==========================================================================
+   3. Головний контейнер сторінки (Екран-планшет)
+   ========================================================================== */
 .page-container {
     width: 100%;
     max-width: 1280px;
@@ -29,15 +36,17 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
 }
 
-/* Хедер та Навігація */
+/* ==========================================================================
+   4. Шапка сайту та Навігація (Header)
+   ========================================================================== */
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 10;
+    z-index: 10; /* Вище за фонову графіку */
 }
 
 .logo {
@@ -49,12 +58,12 @@ body {
 }
 
 .logo span {
-    font-weight: 700;
+    font-weight: bold;
 }
 
 .nav {
     display: flex;
-    gap: 40px;
+    gap: 45px;
     margin-right: 40px;
 }
 
@@ -68,11 +77,11 @@ body {
 }
 
 .nav-link:hover, .nav-link.active {
-    color: #FFA730; /* колір активного лінку/заголовків */
-    font-weight: 700;
+    color: #FFA730; /* колір активного лінку / заголовків */
+    font-weight: bold;
 }
 
-/* Гамбургер меню */
+/* Іконка бургер-меню */
 .menu-toggle {
     display: flex;
     flex-direction: column;
@@ -82,40 +91,42 @@ body {
 
 .menu-toggle span {
     display: block;
-    width: 28px;
+    width: 30px;
     height: 3px;
     background-color: #E1DBC7;
     border-radius: 2px;
 }
 
-/* Головний контент */
+/* ==========================================================================
+   5. Секція Головного Контенту (Main)
+   ========================================================================== */
 .main-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-grow: 1;
+    display: block; /* Запобігає виштовхуванню блоків на новий рядок */
     position: relative;
+    width: 100%;
+    flex-grow: 1;
 }
 
 /* Текстовий блок героя */
 .hero-text {
-    max-width: 420px;
-    z-index: 5;
-    margin-top: -40px;
+    position: relative;
+    z-index: 5; /* Текст ЗАВЖДИ поверх листя */
+    max-width: 440px;
+    padding-top: 100px; /* Вертикальне позиціонування всередині блоку */
 }
 
 .main-title {
     font-family: "Montserrat", sans-serif;
-    font-size: 84px;
-    font-weight: 700;
+    font-size: 96px;
+    font-weight: bold;
     color: #FFA730; /* колір заголовків */
-    line-height: 0.9;
+    line-height: 0.85;
     text-transform: lowercase;
 }
 
 .sub-title {
     font-family: "Ubuntu", sans-serif;
-    font-size: 38px;
+    font-size: 42px;
     font-weight: 300;
     color: #FFA730;
     line-height: 1;
@@ -130,36 +141,39 @@ body {
     color: #E1DBC7; /* загальний колір тексту */
     line-height: 1.6;
     margin-bottom: 35px;
-    opacity: 0.8;
+    opacity: 0.85;
 }
 
-/* Кнопка */
+/* Кнопка "learn more" */
 .btn-learn {
     display: inline-block;
     font-family: "Ubuntu", sans-serif;
-    font-weight: 700;
+    font-weight: bold;
     font-size: 18px;
     color: #37363B; /* колір тексту кнопки */
     background-color: #FFA730;
-    padding: 12px 35px;
-    border-radius: 20px;
+    padding: 14px 40px;
+    border-radius: 25px;
     text-decoration: none;
-    transition: transform 0.3s ease, background-color 0.3s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .btn-learn:hover {
-    background-color: #ffb752;
+    background-color: #ffb64f;
     transform: translateY(-2px);
 }
 
-/* Декоративна графіка (Хвиля та листя) */
+/* ==========================================================================
+   6. Декоративна графіка (Абсолютне позиціонування фону)
+   ========================================================================== */
 .graphics-container {
     position: absolute;
-    right: -60px;
+    right: -60px; /* Притиснуто до правого краю картки */
     top: -140px;
-    width: 750px;
+    width: 760px;
     height: 820px;
-    pointer-events: none;
+    pointer-events: none; /* Дозволяє клікати та виділяти текст «наскрізь» */
+    z-index: 1; /* Йде під текст (.hero-text) */
 }
 
 .wave-bg {
@@ -168,21 +182,24 @@ body {
     top: 0;
     width: 100%;
     height: 100%;
-    object-fit: fill;
+    display: block;
     z-index: 1;
 }
 
 .leaves-img {
     position: absolute;
-    right: 40px;
-    top: 105px;
-    width: 82%;
+    right: 35px;
+    top: 110px;
+    width: 640px; /* Фіксована ширина для стабільного рендерингу */
     height: auto;
+    display: block;
     z-index: 2;
-    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+    filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.6)); /* Тінь для об'єму */
 }
 
-/* Футер */
+/* ==========================================================================
+   7. Підвал сторінки (Footer)
+   ========================================================================== */
 .footer {
     display: flex;
     justify-content: space-between;
@@ -190,6 +207,7 @@ body {
     z-index: 10;
 }
 
+/* Соціальні лінки */
 .social-links {
     display: flex;
     gap: 25px;
@@ -205,11 +223,11 @@ body {
     color: #FFA730;
 }
 
-/* Пагінація (крапки) */
+/* Крапки пагінації слайдера */
 .pagination-dots {
     display: flex;
     gap: 12px;
-    margin-right: 52%; /* центрування відносно лівої частини дизайну */
+    margin-right: 51%; /* Центрування відносно лівої (текстової) частини */
 }
 
 .dot {
@@ -219,35 +237,60 @@ body {
     border: 2px solid #E1DBC7;
     border-radius: 50%;
     cursor: pointer;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
+    transition: background-color 0.3s ease;
 }
 
 .dot.active {
     background-color: #E1DBC7;
 }
 
-/* Адаптивність для менших екранів */
-@media (max-width: 1024px) {
+/* ==========================================================================
+   8. Адаптивність (Media Queries) для невеликих екранів
+   ========================================================================== */
+@media (max-width: 1100px) {
     .page-container {
-        height: auto;
+        height: 800px; /* Утримуємо структуру планшета фіксованою */
+        padding: 40px;
+    }
+
+    .hero-text {
+        max-width: 380px; /* Трохи звужуємо текст, щоб листя під ним виглядало гарно */
+    }
+
+    /* Графіка більше не стрибає вниз, а плавно зсувається праворуч */
+    .graphics-container {
+        right: -140px; 
+        opacity: 0.9; /* Додає легку прозорість для кращої читабельності тексту */
+    }
+
+    .pagination-dots {
+        margin-right: 40%;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-container {
         padding: 30px;
     }
-    .graphics-container {
-        position: relative;
-        right: 0;
-        top: 0;
-        width: 100%;
-        height: 400px;
-        margin-top: 20px;
+    
+    .nav {
+        display: none; /* Ховаємо текстове меню на користь бургер-іконки на мобільних */
     }
-    .main-content {
-        flex-direction: column;
-    }
+    
     .hero-text {
         max-width: 100%;
-        text-align: center;
-        margin-top: 20px;
+        text-align: center; /* Центруємо контент на маленьких смартфонах */
+        padding-top: 60px;
     }
+    
+    .graphics-container {
+        right: 50%;
+        transform: translateX(50%); /* Центруємо листя на фоні */
+        top: 100px;
+        width: 100%;
+        opacity: 0.25; /* Робимо графіку блідою підкладкою, щоб текст на 100% читався */
+    }
+    
     .pagination-dots {
         margin-right: 0;
     }
