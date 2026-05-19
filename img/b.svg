@@ -1,0 +1,15 @@
+<svg viewBox="0 0 638.685 760" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="638.685303" height="760.000000" fill="none" customFrame="#000000">
+	<defs>
+		<radialGradient id="paint_radial_103" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,-456.904,340.559,0,289.225,604.875)">
+			<stop stop-color="rgb(255,105,53)" offset="0" stop-opacity="1" />
+			<stop stop-color="rgb(254,113,53)" offset="0.0912221745" stop-opacity="1" />
+			<stop stop-color="rgb(254,144,56)" offset="0.464716524" stop-opacity="1" />
+			<stop stop-color="rgb(254,164,57)" offset="0.78091836" stop-opacity="1" />
+			<stop stop-color="rgb(254,171,58)" offset="1" stop-opacity="1" />
+		</radialGradient>
+	</defs>
+	<g id="Group">
+		<path id="Vector" d="M336.727 659.853C262.315 657.009 199.66 637.827 148.608 581.173C102.771 530.306 92.518 460.094 110.857 395.95C129.992 329.021 170.247 275.054 227.847 238.521C268.174 212.944 311.242 192.164 354.827 172.803C388.598 157.801 497.413 75.0833 507.823 0C507.823 0 322.08 0.00381662 303.724 0.00381662C316.451 50.3103 299.069 114.47 254.593 163.014C190.794 232.649 103.705 228.164 26.124 380C-61.5392 551.568 94.467 754.609 155.787 760L609.28 760C625.52 760 638.685 746.835 638.685 730.595L638.685 544.477C567.349 616.945 435.82 663.642 336.727 659.853Z" fill="url(#paint_radial_103)" fill-rule="nonzero" />
+	</g>
+</svg>
+
